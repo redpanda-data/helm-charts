@@ -31,11 +31,7 @@ spec:
   {{- end }}
   selector:
     matchLabels:
-      {{- if .Values.serviceMonitor.selector }}
-      {{- toYaml .Values.serviceMonitor.selector | nindent 6 }}
-      {{- else }}
-      {{- include "kminion.labels" . | nindent 6}}
-      {{- end }}
+      {{- include "kminion.selectorLabels" . | nindent 6 }}
   endpoints:
     - port: metrics
       path: /metrics
