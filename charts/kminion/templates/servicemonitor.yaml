@@ -31,7 +31,7 @@ spec:
   {{- end }}
   selector:
     matchLabels:
-      {{- include "kminion.labels" . | nindent 6}}
+      {{- include "kminion.selectorLabels" . | nindent 6 }}
   endpoints:
     - port: metrics
       path: /metrics
