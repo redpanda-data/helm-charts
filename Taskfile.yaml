@@ -122,8 +122,8 @@ tasks:
         helm install cert-manager jetstack/cert-manager \
         --create-namespace \
         --namespace cert-manager \
-        --set installCRDs=true \
-        --version v1.19.4 \
+        --set crds.enabled=true \
+        --version v1.21.3 \
         --wait \
         --wait-for-jobs
 
