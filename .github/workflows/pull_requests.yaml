@@ -47,18 +47,21 @@ jobs:
           # ensure that you exercise changes to those files manually.
           filters: |
             charts-connectors:
+              - '.github/kind.yaml'
               - '.github/workflows/test_connectors.yaml'
               - 'charts/connectors/ci/*'
               - 'charts/connectors/files/*'
               - 'charts/connectors/templates/**'
               - 'charts/connectors/(.helmignore|values.schema.json|Chart.yaml|values.yaml)'
             charts-kminion:
+              - '.github/kind.yaml'
               - '.github/workflows/test_kminion.yaml'
               - 'charts/kminion/ci/*'
               - 'charts/kminion/files/*'
               - 'charts/kminion/templates/**'
               - 'charts/kminion/(.helmignore|values.schema.json|Chart.yaml|values.yaml)'
             charts-connect:
+              - '.github/kind.yaml'
               - 'charts/connect/ci/*'
               - 'charts/connect/files/*'
               - 'charts/connect/templates/**'
