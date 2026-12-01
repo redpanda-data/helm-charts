@@ -76,7 +76,7 @@ jobs:
   lint:
     runs-on: ubuntu-22.04
     steps:
-      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: nixbuild/nix-quick-install-action@v36
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/checkout@v7
@@ -91,7 +91,7 @@ jobs:
     if: ${{ needs.changes.outputs.go-code == 'true' }}
     runs-on: ubuntu-22.04
     steps:
-      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: nixbuild/nix-quick-install-action@v36
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/checkout@v7
