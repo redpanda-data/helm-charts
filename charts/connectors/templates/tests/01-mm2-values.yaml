@@ -154,11 +154,14 @@ spec:
 
           rpk topic consume source.test-topic -n 1 | grep "Test message!"
 
-          curl {{ template "curl-options" . }} -X DELETE http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors/$CONNECTOR_NAME
+          # Cleanup is best-effort. The test passed above. The Connect REST API can be
+          # unreachable for a short time after a connector change, and the test namespace
+          # is deleted after the test.
+          curl {{ template "curl-options" . }} -X DELETE http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors/$CONNECTOR_NAME || echo "WARNING: connector cleanup failed"
 
-          curl {{ template "curl-options" . }} http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors
+          curl {{ template "curl-options" . }} http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors || true
 
-          rpk topic delete test-topic source.test-topic mm2-offset-syncs.test-only.internal
+          rpk topic delete test-topic source.test-topic mm2-offset-syncs.test-only.internal || echo "WARNING: topic cleanup failed"
       volumeMounts:
   {{- if .Values.connectors.brokerTLS.ca.secretRef }}
         - mountPath: /redpanda-certs
