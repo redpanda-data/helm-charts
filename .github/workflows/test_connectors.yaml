@@ -34,6 +34,9 @@ jobs:
       - uses: nixbuild/nix-quick-install-action@v35
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       # Cache the nix store.
       - uses: nix-community/cache-nix-action@v7
         with:
@@ -45,9 +48,6 @@ jobs:
           key: helm-repositories
           path: |
             ~/.cache/helm
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - name: Create kind cluster
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376  # v1.15.2
         with:
