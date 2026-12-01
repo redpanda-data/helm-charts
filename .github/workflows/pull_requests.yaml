@@ -79,12 +79,12 @@ jobs:
       - uses: nixbuild/nix-quick-install-action@v35
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
       # Cache the nix store.
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.nix', '**/flake.lock') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-${{ runner.arch }}
-      - uses: actions/checkout@v7
       - run: task ci:lint
   test-go:
     needs: [changes, lint]
@@ -94,11 +94,11 @@ jobs:
       - uses: nixbuild/nix-quick-install-action@v35
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.nix', '**/flake.lock') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-${{ runner.arch }}
-      - uses: actions/checkout@v7
       - run: go test ./... -short
   test-charts-connectors:
     needs: [changes, lint]

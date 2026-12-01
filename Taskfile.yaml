@@ -56,7 +56,7 @@ tasks:
       - git diff --exit-code
       # Actually run linters.
       - actionlint
-      - ct lint --chart-dirs ./charts --check-version-increment=false --github-groups --all
+      - ct lint --chart-dirs charts --check-version-increment=false --github-groups --all
       - .github/check-ci-files.sh charts/connectors/ci
       - .github/check-ci-files.sh charts/kminion/ci
 

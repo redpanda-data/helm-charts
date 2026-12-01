@@ -97,10 +97,13 @@ spec:
             SECURITY_PROTOCOL="SSL"
           fi
 
+          # Every test run uses its own topic. All installs in a CI job share one
+          # Redpanda cluster, so a topic left by an earlier run must not affect this one.
+          TOPIC_NAME=test-topic-$RANDOM
           rpk topic list
-          rpk topic create test-topic
+          rpk topic create $TOPIC_NAME
           rpk topic list
-          echo "Test message!" | rpk topic produce test-topic
+          echo "Test message!" | rpk topic produce $TOPIC_NAME
 
           CONNECTOR_NAME=mm2-$RANDOM
           cat << 'EOF' > /tmp/mm2-conf.json
@@ -108,7 +111,7 @@ spec:
             "name": "CONNECTOR_NAME",
             "config": {
               "connector.class": "org.apache.kafka.connect.mirror.MirrorSourceConnector",
-              "topics": "test-topic",
+              "topics": "TOPIC_NAME",
               "replication.factor": "1",
               "tasks.max": "1",
               "source.cluster.bootstrap.servers": {{ .Values.connectors.bootstrapServers | quote }},
@@ -137,6 +140,7 @@ spec:
           EOF
 
           sed -i "s/CONNECTOR_NAME/$CONNECTOR_NAME/g" /tmp/mm2-conf.json
+          sed -i "s/TOPIC_NAME/$TOPIC_NAME/g" /tmp/mm2-conf.json
           sed -i "s/SASL_MECHANISM/$SASL_MECHANISM/g" /tmp/mm2-conf.json
           sed -i "s/SECURITY_PROTOCOL/$SECURITY_PROTOCOL/g" /tmp/mm2-conf.json
           set +x
@@ -152,13 +156,16 @@ spec:
           # can confirm source connectors started its execution. As a fast fix fixed 30 second fix is added.
           sleep 30
 
-          rpk topic consume source.test-topic -n 1 | grep "Test message!"
+          rpk topic consume source.$TOPIC_NAME -n 1 | grep "Test message!"
 
-          curl {{ template "curl-options" . }} -X DELETE http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors/$CONNECTOR_NAME
+          # Cleanup is best-effort. The test passed above. The Connect REST API can be
+          # unreachable for a short time after a connector change. The topic names are
+          # unique for each run, so a failed cleanup does not affect the next run.
+          curl {{ template "curl-options" . }} -X DELETE http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors/$CONNECTOR_NAME || echo "WARNING: connector cleanup failed"
 
-          curl {{ template "curl-options" . }} http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors
+          curl {{ template "curl-options" . }} http://{{ include "connectors.serviceName" . }}:{{ .Values.connectors.restPort }}/connectors || true
 
-          rpk topic delete test-topic source.test-topic mm2-offset-syncs.test-only.internal
+          rpk topic delete $TOPIC_NAME source.$TOPIC_NAME mm2-offset-syncs.test-only.internal || echo "WARNING: topic cleanup failed"
       volumeMounts:
   {{- if .Values.connectors.brokerTLS.ca.secretRef }}
         - mountPath: /redpanda-certs

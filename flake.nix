@@ -20,7 +20,6 @@
               (final: prev: {
                 chart-releaser = pkgs.callPackage ./.github/chart-releaser.nix { };
                 chart-testing = pkgs.callPackage ./.github/chart-testing.nix { };
-                helm-3-10-3 = pkgs.callPackage ./.github/helm.nix { };
                 kubernetes-helm = prev.wrapHelm prev.kubernetes-helm {
                   plugins = [ prev.kubernetes-helmPlugins.helm-unittest ];
                 };
@@ -43,7 +42,6 @@
               pkgs.go
               pkgs.go-task
               pkgs.gofumpt
-              pkgs.helm-3-10-3
               pkgs.helm-docs
               pkgs.jq # CLI JSON swiss army knife
               pkgs.kind

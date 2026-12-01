@@ -25,6 +25,8 @@ defaults:
 jobs:
   test:
     name: Run ct tests for connectors chart
+    env:
+      CONNECTORS_NAMESPACE: connectors-${{ github.run_id }}-${{ github.run_attempt }}
     strategy:
       fail-fast: true
     runs-on: ubuntu-22.04
@@ -32,6 +34,9 @@ jobs:
       - uses: nixbuild/nix-quick-install-action@v35
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       # Cache the nix store.
       - uses: nix-community/cache-nix-action@v7
         with:
@@ -43,9 +48,6 @@ jobs:
           key: helm-repositories
           path: |
             ~/.cache/helm
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - name: Create kind cluster
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376  # v1.15.2
         with:
@@ -58,14 +60,15 @@ jobs:
         run: |
           helm repo add redpanda https://charts.redpanda.com
           helm install --namespace redpanda --create-namespace redpanda redpanda/redpanda --wait --wait-for-jobs
-      - name: Copy Redpanda tls cert to connectors chart
+      - name: Copy Redpanda TLS cert to connectors namespace
         run: |
+          kubectl create namespace ${{ env.CONNECTORS_NAMESPACE }} || true
           kubectl -n redpanda wait --for=condition=Ready --timeout=10m certificates/redpanda-default-cert
-          mkdir -p charts/connectors/templates/hidden-only-for-ci
-          kubectl -n redpanda get secret -o yaml redpanda-default-cert | \
+          kubectl -n redpanda get secret redpanda-default-cert -o yaml | \
             sed -e '/namespace/d' | \
             sed -e '/resourceVersion/d' | \
-            sed -e '/uid/d'  > charts/connectors/templates/hidden-only-for-ci/redpanda-tls.yaml
+            sed -e '/uid/d' | \
+            kubectl apply -n ${{ env.CONNECTORS_NAMESPACE }} -f -
         # Chart-testing requires there to be a branch on the local repository
         # for diffing. This will create such a branch without performing a
         # checkout.
@@ -78,4 +81,5 @@ jobs:
             --upgrade \
             --config .github/ct-connectors.yaml \
             --skip-missing-values \
-            --target-branch ${{ github.event.repository.default_branch }}
+            --target-branch ${{ github.event.repository.default_branch }} \
+            --namespace ${{ env.CONNECTORS_NAMESPACE }}
