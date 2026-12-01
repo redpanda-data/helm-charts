@@ -65,7 +65,7 @@ jobs:
     # The reusable workflow resolves the doc-tools CLI version from its own
     # ref, so this SHA pins the review logic and the CLI together and a bump
     # moves both.
-    uses: redpanda-data/docs-extensions-and-macros/.github/workflows/doc-strings-review.yml@ad5f399e920677c63749bd8f5e4b2423d5f55dac # v5.56.1
+    uses: redpanda-data/docs-extensions-and-macros/.github/workflows/doc-strings-review.yml@fc632dcc4cfd3e980f96ef690d28f4563af818bc # v5.68.0
     permissions:
       contents: read
       pull-requests: write
