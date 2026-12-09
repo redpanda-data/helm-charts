@@ -205,6 +205,26 @@ tests:
             - --no-api
             - /streams/*.yaml
 
+  - it: should treat a two-part image tag older than 4.111 as an old image
+    set:
+      deployment:
+        rolloutConfigMap: false
+      image:
+        tag: "4.110"
+      streams:
+        enabled: true
+        streamsConfigMap: "my-config-map"
+        api:
+          enable: true
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].args
+          value:
+            - -c
+            - /redpanda-connect.yaml
+            - streams
+            - /streams/*.yaml
+
   - it: should enable streams
     set:
       deployment:
