@@ -15,6 +15,33 @@ entries:
           url: https://helm.sh/docs/intro/install/
     apiVersion: v2
     appVersion: 4.118.0
+    created: "2026-12-21T13:32:15.180064677Z"
+    description: Redpanda Connect Helm chart for Kubernetes
+    digest: 860c3114210a598c476d966d19d50800139b24a6cf3bc7405fc162c9efc56060
+    maintainers:
+    - name: redpanda-data
+      url: https://github.com/orgs/redpanda-data/people
+    name: connect
+    sources:
+    - https://github.com/redpanda-data/helm-charts
+    type: application
+    urls:
+    - https://github.com/redpanda-data/helm-charts/releases/download/connect-3.3.0/connect-3.3.0.tgz
+    version: 3.3.0
+  - annotations:
+      artifacthub.io/images: |
+        - name: redpanda
+          image: docker.redpanda.com/redpandadata/connect:4.118.0
+        - name: busybox
+          image: busybox:latest
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.redpanda.com
+        - name: "Helm (>= 3.10.0)"
+          url: https://helm.sh/docs/intro/install/
+    apiVersion: v2
+    appVersion: 4.118.0
     created: "2026-11-16T17:44:48.694986933Z"
     description: Redpanda Connect Helm chart for Kubernetes
     digest: 3b01d11f007cca150292f31969b6f55668ba09ff21b5c5dfa9903bb5f4de7a06
@@ -24501,4 +24528,4 @@ entries:
     urls:
     - https://charts.redpanda.com/redpanda-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T10:05:40.023265627Z"
+generated: "2026-12-21T13:32:15.180658666Z"
