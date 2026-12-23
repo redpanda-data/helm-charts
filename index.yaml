@@ -4011,6 +4011,43 @@ entries:
           description: Define a Redpanda cluster
       artifacthub.io/images: |
         - name: redpanda-operator
+          image: docker.redpanda.com/redpandadata/redpanda-operator:v26.3.4
+        - name: redpanda
+          image: docker.redpanda.com/redpandadata/redpanda:v26.3.2
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.redpanda.com
+        - name: "Helm (>= 3.6.0)"
+          url: https://helm.sh/docs/intro/install/
+      artifacthub.io/operator: "true"
+      artifacthub.io/operatorCapabilities: Seamless Upgrades
+    apiVersion: v2
+    appVersion: v26.3.4
+    created: "2026-12-23T18:00:54.200487622Z"
+    description: Redpanda operator helm chart
+    digest: c0f45a52a3b40b50fb9c2bd958cc3cd41092c4634c85d65623c8c2dd257e2dce
+    icon: https://go.redpanda.com/hubfs/Redpandas/operator-panda.png
+    kubeVersion: '>= 1.25.0-0'
+    maintainers:
+    - name: redpanda-data
+      url: https://github.com/orgs/redpanda-data/people
+    name: operator
+    sources:
+    - https://github.com/redpanda-data/redpanda-operator/tree/main/operator/chart
+    type: application
+    urls:
+    - https://github.com/redpanda-data/helm-charts/releases/download/operator/v26.3.4/operator-26.3.4.tgz
+    version: 26.3.4
+  - annotations:
+      artifacthub.io/crds: |
+        - kind: Redpanda
+          version: v1alpha1
+          name: redpanda
+          displayName: Redpanda
+          description: Define a Redpanda cluster
+      artifacthub.io/images: |
+        - name: redpanda-operator
           image: docker.redpanda.com/redpandadata/redpanda-operator:v26.3.3
         - name: redpanda
           image: docker.redpanda.com/redpandadata/redpanda:v26.3.2
@@ -24565,4 +24602,4 @@ entries:
     urls:
     - https://charts.redpanda.com/redpanda-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-21T17:43:28.6341157Z"
+generated: "2026-12-23T18:00:54.201468781Z"
